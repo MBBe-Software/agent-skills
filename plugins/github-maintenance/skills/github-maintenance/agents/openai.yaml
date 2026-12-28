@@ -1,0 +1,6 @@
+interface:
+  display_name: "GitHub Maintenance"
+  short_description: "Audit GitHub costs and verify storage cleanup"
+  default_prompt: "Use $github-maintenance to inspect GitHub costs and carry out the authorized maintenance."
+policy:
+  allow_implicit_invocation: true

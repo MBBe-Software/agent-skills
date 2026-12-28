@@ -1,0 +1,12 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ux-architect",
+  "displayName": "UX Architect",
+  "version": "2.0.0",
+  "description": "Evidence-backed UX/UI audits, verified fixes and pre-code screen contracts, grounded in a 116-rule UX Constitution and tracked in a per-project .ui_audit vault.",
+  "suggestedPrompts": [
+    "Audit this product's UX and UI and record evidence-backed findings in .ui_audit",
+    "Fix the open P0 and P1 findings in .ui_audit, verifying and committing each one",
+    "Write a screen contract for this feature under .ui_audit/05_Design before coding"
+  ]
+}

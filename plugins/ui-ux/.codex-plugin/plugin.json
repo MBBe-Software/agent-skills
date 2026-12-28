@@ -1,0 +1,33 @@
+{
+  "name": "ui-ux",
+  "version": "1.1.0",
+  "description": "Audit, design and fix web, mobile and desktop UI within a frozen scope, with evidence from code, captures or live use and human design approval at the end.",
+  "author": {
+    "name": "MBBe Software"
+  },
+  "repository": "https://github.com/MBBe-Software/agent-skills",
+  "keywords": [
+    "ui",
+    "ux",
+    "audit",
+    "design",
+    "accessibility"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "UI/UX",
+    "shortDescription": "Audit, design and fix UI within an agreed scope",
+    "longDescription": "Audit, design and fix web, mobile and desktop UI within a frozen scope, with evidence from code, captures or live use and human design approval at the end.",
+    "developerName": "MBBe Software",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Audit this screen and record verified findings without editing the app.",
+      "Fix the open findings in this UI audit and verify the result.",
+      "Redesign this page within the existing brand and tokens."
+    ]
+  }
+}

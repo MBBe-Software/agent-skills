@@ -1,0 +1,7 @@
+interface:
+  display_name: "Progress Watch"
+  short_description: "Turkish progress table with deltas for delegated and CI work."
+  default_prompt: "Use pw:progress-watch to report the progress of the work in this project once, with the delta since the last report."
+
+policy:
+  allow_implicit_invocation: true

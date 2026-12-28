@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Auditor"
+  short_description: "Review a scoped interface from code, captures or live use"
+  default_prompt: "Use $ui-ux-auditor to audit this screen or flow and record verified findings, without editing the app."

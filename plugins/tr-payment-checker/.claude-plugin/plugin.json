@@ -1,0 +1,10 @@
+{
+  "name": "tr-payment-checker",
+  "version": "1.0.1",
+  "description": "Audit Türkiye payment integrations and approval blockers across the live customer journey and source code.",
+  "author": {
+    "name": "MBBe Software"
+  },
+  "repository": "https://github.com/MBBe-Software/agent-skills",
+  "skills": "./skills/"
+}

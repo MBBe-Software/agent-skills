@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "ux-architect",
+  "displayName": "UX Architect",
+  "version": "2.0.0",
+  "description": "Evidence-backed UX/UI audits, verified fixes and pre-code screen contracts, grounded in a 116-rule UX Constitution and tracked in a per-project .ui_audit vault.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {"id": "ux-audit", "path": "skills/ux-audit/SKILL.md"},
+      {"id": "ux-core", "path": "skills/ux-core/SKILL.md"},
+      {"id": "ux-design", "path": "skills/ux-design/SKILL.md"},
+      {"id": "ux-fix", "path": "skills/ux-fix/SKILL.md"}
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}

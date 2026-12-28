@@ -1,0 +1,6 @@
+interface:
+  display_name: "UX Fix"
+  short_description: "Fix, verify and record open .ui_audit findings"
+  default_prompt: "Use $ux-fix to fix the open P0 and P1 findings in .ui_audit, verifying and committing each one."
+policy:
+  allow_implicit_invocation: false

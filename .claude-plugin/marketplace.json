@@ -1,0 +1,42 @@
+{
+  "name": "mbbe-agent-skills",
+  "owner": {
+    "name": "MBBe Software"
+  },
+  "metadata": {
+    "description": "Shared helper skills for Codex, Claude and Antigravity",
+    "version": "1.3.0"
+  },
+  "plugins": [
+    {
+      "name": "github-maintenance",
+      "source": "./plugins/github-maintenance",
+      "description": "Audit GitHub costs and storage, plan cleanup and verify authorized maintenance",
+      "version": "1.0.3"
+    },
+    {
+      "name": "tr-payment-checker",
+      "source": "./plugins/tr-payment-checker",
+      "description": "Audit Türkiye payment integrations and approval blockers across the live customer journey and source code.",
+      "version": "1.0.1"
+    },
+    {
+      "name": "pw",
+      "source": "./plugins/pw",
+      "description": "Periodic Turkish progress reports for delegated work, GitHub CI and backlog progress with deltas",
+      "version": "1.0.0"
+    },
+    {
+      "name": "ux-architect",
+      "source": "./plugins/ux-architect",
+      "description": "Evidence-backed UX/UI audits, verified fixes and pre-code screen contracts on a reasoned 116-rule UX Constitution",
+      "version": "2.0.0"
+    },
+    {
+      "name": "ui-ux",
+      "source": "./plugins/ui-ux",
+      "description": "Audit, design and fix web, mobile and desktop UI within a frozen scope, with evidence from code, captures or live use and human design approval at the end.",
+      "version": "1.1.0"
+    }
+  ]
+}

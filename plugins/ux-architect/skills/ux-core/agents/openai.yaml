@@ -1,0 +1,6 @@
+interface:
+  display_name: "UX Core"
+  short_description: "UX Constitution rules and the .ui_audit vault CLI"
+  default_prompt: "Use $ux-core to look up UX Constitution rules or to read, update and validate this project's .ui_audit vault."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,5 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "pw",
+  "description": "Recurring Turkish progress table for delegated work, GitHub CI and backlog progress, with a delta against the previous report, investigated and written by an independent sub-agent."
+}

@@ -1,0 +1,22 @@
+{
+  "name": "ux-architect",
+  "version": "2.0.0",
+  "description": "Evidence-backed UX/UI audits, verified fixes and pre-code screen contracts, grounded in a 116-rule UX Constitution and tracked in a per-project .ui_audit vault.",
+  "author": {"name": "MBBe Software"},
+  "repository": "https://github.com/MBBe-Software/agent-skills",
+  "keywords": ["ux", "ui", "audit", "accessibility", "wcag", "design-system", "obsidian"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "UX Architect",
+    "shortDescription": "Audit, fix and design UI against a reasoned UX Constitution",
+    "longDescription": "Audit a web, mobile or desktop product against 116 UX rules that each carry their reason, using running-product, screenshot and source evidence; record findings, coverage and fixes in a per-project .ui_audit vault; fix findings at their cause with recorded verification; and write screen contracts before code. Project-specific rules and reference documents live in the vault and override the defaults.",
+    "developerName": "MBBe Software",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": [
+      "Audit this product's UX and UI and record evidence-backed findings in .ui_audit.",
+      "Fix the open P0 and P1 findings in .ui_audit, verifying and committing each one.",
+      "Write a screen contract for this feature under .ui_audit/05_Design before coding."
+    ]
+  }
+}

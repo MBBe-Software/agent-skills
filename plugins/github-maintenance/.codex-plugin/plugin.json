@@ -1,0 +1,16 @@
+{
+  "name": "github-maintenance",
+  "version": "1.0.3",
+  "description": "GitHub billing, Actions storage and safe maintenance workflows",
+  "author": {"name": "MBBe Software"},
+  "repository": "https://github.com/MBBe-Software/agent-skills",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "GitHub Maintenance",
+    "shortDescription": "Audit costs and safely clean GitHub Actions storage",
+    "developerName": "MBBe Software",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Audit MBBe-Software billing and prepare a safe cleanup plan."]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "pw",
+  "version": "1.0.0",
+  "description": "Periodic progress reports for delegated work, GitHub CI and backlog progress with a delta against the previous report",
+  "author": {"name": "MBBe Software"},
+  "repository": "https://github.com/MBBe-Software/agent-skills",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Progress Watch",
+    "shortDescription": "Turkish progress table with deltas for delegated and CI work",
+    "developerName": "MBBe Software",
+    "category": "Developer Tools",
+    "capabilities": ["Read", "Write"],
+    "defaultPrompt": ["Report the progress of the work in this project with a delta since the last report."]
+  }
+}

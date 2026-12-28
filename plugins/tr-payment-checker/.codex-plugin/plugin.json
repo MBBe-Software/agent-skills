@@ -1,0 +1,18 @@
+{
+  "name": "tr-payment-checker",
+  "version": "1.0.1",
+  "description": "Audit Türkiye payment integrations and approval blockers across the live customer journey and source code.",
+  "author": {
+    "name": "MBBe Software"
+  },
+  "repository": "https://github.com/MBBe-Software/agent-skills",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Türkiye Ödeme Denetimi",
+    "shortDescription": "Ödeme kodu, müşteri akışı ve başvuru eksiklerini incele",
+    "longDescription": "Canlı site ve kaynak depoyu birlikte inceleyerek doğrulanmış kod kusurlarını ürün, sözleşme ve sağlayıcı teyidi gerektiren kararlardan ayırır.",
+    "defaultPrompt": [
+      "Verilen canlı siteyi ve kaynak depoyu Türkiye ödeme entegrasyonu açısından incele. Kod sorunlarını ve proje yöneticisi kararlarını ayrı raporla."
+    ]
+  }
+}

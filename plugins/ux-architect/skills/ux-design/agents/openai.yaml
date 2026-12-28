@@ -1,0 +1,6 @@
+interface:
+  display_name: "UX Design"
+  short_description: "Screen contracts and component plans before coding"
+  default_prompt: "Use $ux-design to write a screen contract for this feature under .ui_audit/05_Design before implementation."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "pw",
+  "displayName": "Progress Watch",
+  "version": "1.0.0",
+  "description": "Periodic progress reports for delegated work, GitHub CI and backlog progress with a delta against the previous report",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "progress-watch",
+        "path": "skills/progress-watch/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}

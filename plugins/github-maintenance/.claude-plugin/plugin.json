@@ -1,0 +1,8 @@
+{
+  "name": "github-maintenance",
+  "version": "1.0.3",
+  "description": "GitHub billing, Actions storage and safe maintenance workflows",
+  "author": {"name": "MBBe Software"},
+  "repository": "https://github.com/MBBe-Software/agent-skills",
+  "skills": "./skills/"
+}

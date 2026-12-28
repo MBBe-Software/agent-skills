@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "name": "tr-payment-checker",
+  "displayName": "Türkiye Ödeme Denetimi",
+  "version": "1.0.1",
+  "description": "Audit Türkiye payment integrations and approval blockers across the live customer journey and source code.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "tr-payment-checker",
+        "path": "skills/tr-payment-checker/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}

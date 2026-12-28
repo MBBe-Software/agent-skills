@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Designer"
+  short_description: "Design, build and fix UI within an agreed scope"
+  default_prompt: "Use $ui-ux-designer to improve this screen within scope and verify the result on screen."

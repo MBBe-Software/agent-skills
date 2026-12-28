@@ -1,0 +1,6 @@
+interface:
+  display_name: "Türkiye Ödeme Denetimi"
+  short_description: "Ödeme kodu, müşteri akışı ve onay eksiklerini incele"
+  default_prompt: "Use $tr-payment-checker to audit the supplied live site and repository for Türkiye payment and subscription gaps. Report code issues and project decisions separately in Turkish."
+policy:
+  allow_implicit_invocation: true

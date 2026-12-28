@@ -1,0 +1,6 @@
+interface:
+  display_name: "Marketplace Maintainer"
+  short_description: "Develop and organize the MBBe skill marketplace"
+  default_prompt: "Use $marketplace-maintainer to complete the requested skill or catalog improvement in this repository."
+policy:
+  allow_implicit_invocation: true

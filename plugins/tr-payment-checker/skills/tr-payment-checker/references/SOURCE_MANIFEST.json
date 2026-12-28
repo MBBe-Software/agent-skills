@@ -1,0 +1,27 @@
+{
+  "format_version": 1,
+  "copied_on": "2026-10-21",
+  "meaning": "Hashes verify copied bytes, not source currency or merchant approval.",
+  "files": [
+    {
+      "path": "AUDIT_REPORT_GUIDE.md",
+      "origin": "user-supplied project reference",
+      "sha256": "38004a23001338eff2cd8eae61a0a6c140ed68e414574ecc7168e5a186965b97"
+    },
+    {
+      "path": "TURKEY_PAYMENT_INTEGRATION_CHECKLIST.md",
+      "origin": "user-supplied project reference",
+      "sha256": "d11beb7fb3f717dc1249c9ddf90ae42f161ae22e9f6a547fc72f82417db2ac68"
+    },
+    {
+      "path": "PROVIDER_SOURCES.md",
+      "origin": "user-supplied project reference",
+      "sha256": "fab2a12e51a01ad468f614002992c47b195be1298dd05bb3e391cbec4e32d85f"
+    },
+    {
+      "path": "REGULATORY_SOURCES.md",
+      "origin": "user-supplied project reference",
+      "sha256": "186c1c513dac39be2ec72e1c48835d934581be70bdf4b13d5973db3e9b24e8e4"
+    }
+  ]
+}

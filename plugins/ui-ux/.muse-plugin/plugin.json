@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "name": "ui-ux",
+  "displayName": "UI/UX",
+  "version": "1.1.0",
+  "description": "Audit, design and fix web, mobile and desktop UI within a frozen scope, with evidence from code, captures or live use and human design approval at the end.",
+  "compat": {
+    "source": "native",
+    "manifestDir": ".muse-plugin"
+  },
+  "capabilities": {
+    "skills": [
+      {
+        "id": "ui-ux-auditor",
+        "path": "skills/ui-ux-auditor/SKILL.md"
+      },
+      {
+        "id": "ui-ux-designer",
+        "path": "skills/ui-ux-designer/SKILL.md"
+      }
+    ],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "reminders": []
+  }
+}
