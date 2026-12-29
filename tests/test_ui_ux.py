@@ -1,6 +1,8 @@
 import base64
+import contextlib
 import copy
 import importlib.util
+import io
 import json
 import re
 import subprocess
@@ -17,6 +19,9 @@ SCRIPT = PLUGIN / "skills/ui-ux-auditor/scripts/audit_ui.py"
 spec = importlib.util.spec_from_file_location("audit_ui", SCRIPT)
 audit_ui = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit_ui)
+spec = importlib.util.spec_from_file_location("prototypes", PLUGIN / "skills/ui-ux-prototyper/scripts/prototypes.py")
+prototypes = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(prototypes)
 render, initialize = audit_ui.render, audit_ui.initialize
 REPO = "example/app"
 
@@ -240,6 +245,21 @@ class ProjectConfigTest(AuditCase):
         self.assertTrue(self.run_audit()["issues"][0]["done"])
         self.assertIn("build 42", (self.out / "task-list.md").read_text())
 
+    def test_user_decisions(self):
+        self.configure({})
+        self.finding["decision"] = dict(choice="keep", note="Legal wording")
+        self.run_audit()
+        tasks = (self.out / "task-list.md").read_text()
+        self.assertNotIn("- [", tasks)
+        self.assertIn("user decision: keep (Legal wording)", tasks)
+        self.finding["decision"] = dict(choice="fix", note="Option 2")
+        self.run_audit()
+        self.assertIn("- [ ] login-copy", (self.out / "task-list.md").read_text())
+        for bad in (dict(choice="later"), dict(choice="skip", note="x")):
+            self.finding["decision"] = bad
+            with self.assertRaises(ValueError):
+                self.run_audit()
+
     def test_custom_severities_and_areas(self):
         self.configure({"severities": ["P0", "P1"], "areas": ["checkout"],
                         "issues": {"severity_prefix": "", "expansion_label": "later"}})
@@ -272,6 +292,129 @@ class ProjectConfigTest(AuditCase):
         config.unlink()
         subprocess.run([sys.executable, str(SCRIPT), "--setup"], cwd=self.root, check=True, capture_output=True)
         self.assertEqual(audit_ui.load_config(self.root), audit_ui.DEFAULTS)
+
+
+GOOD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Booking</title>
+<meta name="viewport" content="width=device-width"><style>
+a{transition:color .2s} @media (max-width:600px){a{color:red}} @media (prefers-reduced-motion:reduce){a{transition:none}}
+</style></head><body><main><h1>Book a table</h1><img src="assets/room.svg" alt="The room">
+<label>Name <input></label><button aria-label="Close"><svg></svg></button><a href="#menu">Menu</a>
+<section id="menu">Soup</section></main></body></html>"""
+
+
+class PrototypeTest(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.out = prototypes.initialize(self.root, "booking", 2)
+        (self.out / "assets/room.svg").write_text("<svg xmlns='http://www.w3.org/2000/svg'/>")
+        self.data = json.loads((self.out / "prototypes.json").read_text())
+
+    def fill(self):
+        self.data.update(title="Booking </script>", brief="Book a table")
+        for i, option in enumerate(self.data["options"]):
+            option.update({key: f"{key} {i} <b>" for key in prototypes.FIELDS})
+            (self.out / option["file"]).write_text(GOOD)
+        self.save()
+
+    def save(self):
+        (self.out / "prototypes.json").write_text(json.dumps(self.data))
+
+    def build(self):
+        with contextlib.redirect_stdout(io.StringIO()) as printed:
+            return prototypes.build(self.out, rendered=False), printed.getvalue()
+
+    def test_numbered_folders_and_count(self):
+        self.assertEqual(self.out.name, "001-booking")
+        self.assertEqual(len(self.data["options"]), 2)
+        self.assertEqual(prototypes.initialize(self.root, "other", 7).name, "002-other")
+        for slug, count in (("Bad Name", 2), ("ok", 0)):
+            with self.assertRaises(ValueError):
+                prototypes.initialize(self.root, slug, count)
+
+    def test_good_options_get_a_comparison_page(self):
+        self.fill()
+        failures, printed = self.build()
+        self.assertEqual(failures, 0, printed)
+        self.assertNotIn("WARN", printed)
+        index = (self.out / "index.html").read_text()
+        self.assertEqual(index.count("</script>"), 1, "option text must not end the script")
+        self.assertIn("option-2.html", index)
+        self.assertNotRegex(index, r"@[A-Z]+@")
+
+    def test_options_must_be_described_and_distinct(self):
+        with self.assertRaises(ValueError):
+            self.build()
+        self.fill()
+        self.data["options"][1]["structure"] = self.data["options"][0]["structure"].upper()
+        self.save()
+        with self.assertRaises(ValueError):
+            self.build()
+
+    def test_missing_option_fails(self):
+        self.fill()
+        (self.out / "option-2.html").unlink()
+        self.assertEqual(self.build()[0], 1)
+
+    def test_defects_are_found(self):
+        self.fill()
+        page = self.out / "option-1.html"
+        for old, new, message in (
+                (' lang="en"', "", "no lang"),
+                ("<title>Booking</title>", "", "no title"),
+                ("Soup", "Lorem ipsum", "placeholder"),
+                (' alt="The room"', "", "without alt"),
+                (' aria-label="Close"', "", "button without a name"),
+                ("<label>Name <input></label>", "<input>", "without a label"),
+                ('href="#menu"', 'href="#"', "dead link"),
+                ("assets/room.svg", "assets/gone.svg", "missing file"),
+                ("assets/room.svg", "https://example.com/x.png", "another site"),
+                ("assets/room.svg", "../../secret.png", "outside"),
+                ("</main>", "</main><script>import x from './a.js'</script>", "import in a script"),
+                ("a{transition", "@import 'gone.css'; a{transition", "missing file"),
+                ("prefers-reduced-motion:reduce", "min-width:1px", "motion without"),
+                ('<section id="menu">', '<section id="menu"></section><section id="menu">', "duplicate id")):
+            self.assertIn(old, GOOD)
+            page.write_text(GOOD.replace(old, new))
+            found = prototypes.check(page)
+            self.assertTrue(any(level == "FAIL" and message in text for level, text in found), (message, found))
+
+    def test_states_are_offered(self):
+        self.fill()
+        self.data["states"] = ["empty", "error"]
+        self.save()
+        self.build()
+        self.assertIn('<option value="error">', (self.out / "index.html").read_text())
+        self.data["states"] = ["a b"]
+        self.save()
+        with self.assertRaises(ValueError):
+            self.build()
+
+    @unittest.skipUnless(prototypes.browser(), "needs Chrome, Chromium or Edge")
+    def test_browser_sees_what_scripts_build(self):
+        page = self.out / "option-1.html"
+        (self.out / "assets/room.svg").write_text(
+            "<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'><rect width='9' height='9'/></svg>")
+        good = GOOD.replace("<svg></svg>", "x").replace("<style>", "<style>a,button,input{display:inline-block;min-width:30px;min-height:30px}")
+        page.write_text(good)
+        self.assertEqual([r for r in prototypes.render(prototypes.browser(), page, 390, 800) if r[0] != "LOOK"], [])
+        page.write_text(good.replace("</main>", "</main><script>if (location.search === '?state=empty') document.body.insertAdjacentHTML("
+                                     "'beforeend', '<button></button><p style=\"width:900px\">wide</p>')</script>"))
+        self.assertEqual([r for r in prototypes.render(prototypes.browser(), page, 390, 800) if r[0] != "LOOK"], [])
+        found = " ".join(m for _, m in prototypes.render(prototypes.browser(), page, 390, 800, "?state=empty"))
+        self.assertIn("control without a name", found)
+        self.assertIn("scrolls sideways", found)
+        self.assertEqual([p.name for p in self.out.glob(".check-*")], [])
+
+    @unittest.skipUnless(prototypes.browser(), "needs Chrome, Chromium or Edge")
+    def test_a_state_that_changes_nothing_is_reported(self):
+        self.fill()
+        self.data["states"] = ["empty"]
+        self.save()
+        with contextlib.redirect_stdout(io.StringIO()) as printed:
+            prototypes.build(self.out, sizes=((390, 800),))
+        self.assertEqual(printed.getvalue().count("looks the same as the default"), 2)
 
 
 class PackageTest(unittest.TestCase):

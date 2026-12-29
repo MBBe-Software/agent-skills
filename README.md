@@ -14,7 +14,7 @@ Plugin kurulumu ek GitHub yetkisi vermez, otomatik temizlik veya zamanlanmış g
 | `tr-payment-checker` | Canlı site ve depoda Türkiye ödeme/abonelik denetimi; kod kusurları ile proje kararlarını ayırma | 1.0.1 |
 | `pw` (`pw:progress-watch`) | Delege işler, GitHub PR/CI ve backlog ilerlemesi için periyodik Türkçe ilerleme tablosu; bir önceki rapora göre delta, raporu bağımsız sub-agent üretir | 1.0.0 |
 | `ux-architect` (`ux-audit`, `ux-fix`, `ux-design`, `ux-core`) | Web, mobil ve masaüstü arayüzlerde kanıta dayalı UX/UI denetimi, doğrulanmış düzeltme ve koddan önce ekran sözleşmesi; her kuralı nedeniyle açıklayan 116 kurallık UX Anayasası ve proje içi `.ui_audit/` kaydı | 2.0.0 |
-| `ui-ux` (`ui-ux-auditor`, `ui-ux-designer`) | Sınırları belli ekran ve akışlarda kanıtlı UI/UX denetimi, tasarımı ve toplu düzeltmesi; projeye özel kurallar projedeki profilde tutulur, iş insan onayıyla biter | 1.1.0 |
+| `ui-ux` (`ui-ux-auditor`, `ui-ux-designer`, `ui-ux-interview`, `ui-ux-prototyper`) | Sınırları belli ekran ve akışlarda kanıtlı UI/UX denetimi, tasarımı, kullanıcıya sorarak düzeltme ve n seçenekli HTML prototip; projeye özel kurallar projedeki profilde tutulur, iş insan onayıyla biter | 1.2.0 |
 
 Delegasyon skill'leri (`dlg`) bu repodan kaldırıldı; güncel sürüm: [mbilalbenli/delegation-skills](https://github.com/mbilalbenli/delegation-skills).
 
@@ -99,7 +99,7 @@ Araç mevcut skill'in üzerine yazmaz. Global kurulum için `--destination` ile 
 
 ## UI/UX inceleme ve düzeltme
 
-[ui-ux](plugins/ui-ux/README.md) belirli bir ekran veya akışı denetler, tasarlar ve düzeltir. OpenCode kurulumu da plugin belgesindedir. İki skill birbirine bağlıdır; kopyalayarak kuruyorsanız ikisini de aynı dizine kopyalayın.
+[ui-ux](plugins/ui-ux/README.md) belirli bir ekran veya akışı denetler, prototipler, tasarlar ve düzeltir. OpenCode kurulumu da plugin belgesindedir. Dört skill birbirine bağlıdır; kopyalayarak kuruyorsanız hepsini aynı dizine kopyalayın.
 
 ## UX denetimi ve tasarımı
 

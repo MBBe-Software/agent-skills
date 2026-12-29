@@ -35,8 +35,8 @@
     {
       "name": "ui-ux",
       "source": "./plugins/ui-ux",
-      "description": "Audit, design and fix web, mobile and desktop UI within a frozen scope, with evidence from code, captures or live use and human design approval at the end.",
-      "version": "1.1.0"
+      "description": "Audit, prototype, design and fix web, mobile and desktop UI within an agreed scope, with evidence, near-production HTML options, repair by interview and human approval at the end.",
+      "version": "1.2.0"
     }
   ]
 }

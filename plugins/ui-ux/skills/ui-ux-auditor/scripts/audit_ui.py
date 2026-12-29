@@ -115,6 +115,16 @@ def examine(targets, reviews, root, out):
                 missing_evidence=missing_evidence, provisional=bool(missing_evidence)), rows
 
 
+def decided(item):
+    """The user's recorded answer for a finding: fix, later or keep."""
+    decision = item.get("decision")
+    if not decision:
+        return None
+    require(decision.get("choice") in ("fix", "later", "keep"), f"Unknown decision for {item['id']}")
+    require(decision["choice"] == "fix" or decision.get("note"), f"Decision for {item['id']} needs a reason")
+    return dict(choice=decision["choice"], note=line(decision["note"]) if decision.get("note") else "")
+
+
 def on_github(url, settings):
     """Only issues in the configured GitHub repository can be read back."""
     return bool(settings["repo"] and re.fullmatch(
@@ -312,6 +322,12 @@ def render(scope, review, root, out, sync=False, phase=None):
                 if remote.get("cached"):
                     done = done and old.get("done") is True
                 draft["done"] = done
+                decision = draft["decision"] = decided(item)
+                if decision:
+                    title += f" · user decision: {decision['choice']}" + (f" ({decision['note']})" if decision["note"] else "")
+                if decision and decision["choice"] != "fix" and not done:
+                    tasks.append(f"- {draft['id']} · {title}")
+                    continue
                 tasks.append(f"- [{'x' if done else ' '}] {draft['id']} · {title} — {item['fix']} — {item['check']}")
     require(previous.keys() <= seen, "Keep existing findings and issue links during re-audit")
     if phase:

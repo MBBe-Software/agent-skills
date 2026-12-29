@@ -1,6 +1,6 @@
 ---
 name: ui-ux-auditor
-description: Audit a web, mobile or desktop interface within a frozen scope, from code, captures or live use, and record findings that a fixer can act on. Use for UI/UX reviews, screen or flow checks and independent verification of UI fixes. Reports only; it does not edit the application. To design or fix UI, use ui-ux-designer.
+description: Audit a web, mobile or desktop interface within a frozen scope, from code, captures or live use, and record findings that a fixer can act on. Use for UI/UX reviews, screen or flow checks and independent verification of UI fixes. Reports only; it does not edit the application. To design or fix UI, use ui-ux-designer; to decide fixes together with the user first, ui-ux-interview.
 ---
 
 # UI/UX audit

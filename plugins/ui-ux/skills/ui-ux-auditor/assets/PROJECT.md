@@ -1,6 +1,6 @@
 # UI/UX project profile
 
-Read by `ui-ux-auditor` and `ui-ux-designer` before any work. What is written here overrides the skills. Delete lines that do not apply. Do not put passwords or tokens here; point to where they are kept.
+Read by the `ui-ux` skills before any work. What is written here overrides the skills. Delete lines that do not apply. Do not put passwords or tokens here; point to where they are kept.
 
 ## Product
 - What it is and who uses it:

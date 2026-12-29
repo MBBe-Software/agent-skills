@@ -1,6 +1,6 @@
 # Review criteria
 
-Shared by `ui-ux-auditor`, which checks these, and `ui-ux-designer`, which builds to them. Apply what fits the surface. The project's own rules and the platform's conventions win.
+Shared by `ui-ux-auditor`, which checks these, and the skills that build to them. Apply what fits the surface. The project's own rules and the platform's conventions win.
 
 ## Flow
 

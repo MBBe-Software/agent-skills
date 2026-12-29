@@ -2,11 +2,12 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "ui-ux",
   "displayName": "UI/UX",
-  "version": "1.1.0",
-  "description": "Audit, design and fix web, mobile and desktop UI within a frozen scope, with evidence from code, captures or live use and human design approval at the end.",
+  "version": "1.2.0",
+  "description": "Audit, prototype, design and fix web, mobile and desktop UI within an agreed scope, with evidence, near-production HTML options, repair by interview and human approval at the end.",
   "suggestedPrompts": [
     "Audit this screen and record verified findings without editing the app.",
     "Fix the open findings in this UI audit and verify the result.",
-    "Redesign this page within the existing brand and tokens."
+    "Make 3 distinct HTML prototypes of this screen that I can compare.",
+    "Go through the open UI findings with me, then fix what I choose."
   ]
 }

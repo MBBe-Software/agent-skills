@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Interview"
+  short_description: "Decide UI fixes together, then apply them"
+  default_prompt: "Use $ui-ux-interview to go through the open UI findings with me, then fix what I choose."

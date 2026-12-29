@@ -1,6 +1,6 @@
 ---
 name: ui-ux-designer
-description: Design, build, redesign or fix a web, mobile or desktop interface within an agreed scope, including its text, interaction and accessibility, and verify the result on screen. Use for new screens, visual redesigns, UI polish and fixing findings from ui-ux-auditor. For a review without edits, use ui-ux-auditor.
+description: Design, build, redesign or fix a web, mobile or desktop interface within an agreed scope, including its text, interaction and accessibility, and verify the result on screen. Use for new screens, visual redesigns, UI polish and fixing findings from ui-ux-auditor. For a review without edits, use ui-ux-auditor; to compare several design options first, ui-ux-prototyper; to be asked about each fix, ui-ux-interview.
 ---
 
 # UI/UX design and repair
@@ -25,7 +25,7 @@ One exception: when the brief changes shared tokens, fonts or components, anythi
 
 ## Two ways in
 
-**Designing or redesigning.** Read [references/visual-direction.md](references/visual-direction.md) for new pages, redesigns and anything public-facing. For a small change to an existing screen, match what is there. Get the main flow working before you polish it.
+**Designing or redesigning.** Read [references/visual-direction.md](references/visual-direction.md) for new pages, redesigns and anything public-facing. For a small change to an existing screen, match what is there. Get the main flow working before you polish it. If the user chose a prototype in `ui-ux-prototypes/`, it is the reference for look and behaviour; rebuild it with the project's own components instead of pasting its code.
 
 **Fixing an audit.** If the findings are only in the conversation, work from them. For a written audit, continue in its original folder and read `scope.json`, `review.json` and `task-list.md`; [the audit record](../ui-ux-auditor/references/audit-record.md) explains them. A listed finding is not permission to fix it: the user's request decides which ones you take. Freeze the baseline if that has not been done, fix the root causes in one batch, then add a `resolution` to each finding and run the script again.
 

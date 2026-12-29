@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Prototyper"
+  short_description: "Compare near-production HTML design options"
+  default_prompt: "Use $ui-ux-prototyper to make 3 distinct HTML prototypes of this screen that I can compare."

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- New `ui-ux-interview`: goes through known problems with the user, records their decisions and applies the chosen fixes.
+- New `ui-ux-prototyper`: builds any number of structurally different, near-production HTML options. `prototypes.py` checks them in source and, where Chrome, Chromium or Edge is installed, in the browser at desktop and phone size, and writes a comparison page.
+- Findings accept a `decision` (`fix`, `later` or `keep`). Postponed and kept findings no longer hold up the final approval.
+
 ## 1.1.0
 
 - `ui-ux-controller` is now `ui-ux-designer`.

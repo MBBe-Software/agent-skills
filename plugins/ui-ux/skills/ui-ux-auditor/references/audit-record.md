@@ -1,6 +1,6 @@
 # Audit record
 
-Written audits use this record; quick reviews and small changes do not need one. Both skills share one folder per task: `ui-ux-audits/NNN-slug/` in the project root. `<skill>` below is the `ui-ux-auditor` directory. Run the commands from the project root. The script needs Python 3.10+ and nothing else; `--sync` also needs an authenticated `gh`. Where `python3` is not the command name, use the one your system has, such as `py` on Windows.
+Written audits use this record; quick reviews and small changes do not need one. The skills share one folder per task: `ui-ux-audits/NNN-slug/` in the project root. `<skill>` below is the `ui-ux-auditor` directory. Run the commands from the project root. The script needs Python 3.10+ and nothing else; `--sync` also needs an authenticated `gh`. Where `python3` is not the command name, use the one your system has, such as `py` on Windows.
 
 ```sh
 python3 <skill>/scripts/audit_ui.py --setup                                   # once per project
@@ -70,6 +70,16 @@ After a verified fix, `ui-ux-designer` adds a `resolution` to the finding:
 ```
 
 `revision` is a commit, build or design version; leave it out while the fix is uncommitted. `after` is required unless the finding has `"visual": false`, for a defect that no image can show; then `test` says how you checked it. Set `passed` to false if a check fails or goes stale.
+
+## Decisions
+
+When the user decides what to do with a finding, add their answer to it:
+
+```json
+{"choice": "keep", "note": "Legal requires the full text on this screen."}
+```
+
+`choice` is `fix` (the note says which option they picked), `later` or `keep` (leave it as it is). `later` and `keep` need the reason in `note`. Such findings are listed in `task-list.md` without a checkbox and do not hold up the final approval. Record only what the user said, never your own assumption.
 
 ## When a task is ticked
 
